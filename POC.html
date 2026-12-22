@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <title>Ambient — Sentient Home</title>
+  <style>
+:root{
+  color-scheme:light dark;
+  --studio:#f5f5f7;--studio2:#e7e8ec;--ink:#111114;--muted:#6e6e73;--line:rgba(18,18,24,.09);
+  --panel:rgba(255,255,255,.66);--panel-strong:rgba(255,255,255,.84);--accent:#6d5dfc;
+  --blue:#0a84ff;--green:#30d158;--orange:#ff9f0a;--red:#ff453a;--pink:#ff375f;
+  --ease:cubic-bezier(.22,.78,.2,1);--spring:cubic-bezier(.17,.89,.32,1.18);
+  --studio-shadow:0 34px 100px rgba(29,31,38,.13);--phone-shadow:0 95px 220px rgba(14,15,19,.35),0 22px 55px rgba(14,15,19,.22);
+}
+html[data-theme="dark"]{
+  --studio:#111216;--studio2:#07080a;--ink:#f7f7f9;--muted:#9b9ba3;--line:rgba(255,255,255,.09);
+  --panel:rgba(27,28,32,.68);--panel-strong:rgba(34,35,40,.86);--studio-shadow:0 36px 110px rgba(0,0,0,.32);--phone-shadow:0 100px 235px rgba(0,0,0,.62),0 22px 62px rgba(0,0,0,.48);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{min-height:100vh;color:var(--ink);background:
+ radial-gradient(900px 500px at 50% -160px,rgba(109,93,252,.14),transparent 70%),
+ linear-gradient(180deg,var(--studio),var(--studio2));transition:background .35s,color .35s;overflow:hidden}
+button{font:inherit;color:inherit}.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}.svg-sprite symbol{overflow:visible}svg{width:1em;height:1em;display:block}
+.studio-shell{width:min(1510px,100%);min-height:100vh;margin:auto;padding:24px;display:grid;grid-template-columns:minmax(250px,330px) minmax(470px,1fr) minmax(270px,340px);gap:24px;align-items:center}
+.studio-panel{max-height:calc(100vh - 48px);overflow:auto;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(42px) saturate(160%);-webkit-backdrop-filter:blur(42px) saturate(160%);box-shadow:var(--studio-shadow);border-radius:32px;padding:18px}.studio-panel::-webkit-scrollbar{width:0}
+.studio-kicker,.section-label{font-size:10px;line-height:1;font-weight:760;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.studio-panel h1{font-size:30px;line-height:1;letter-spacing:-.052em;margin:9px 0 10px}.studio-panel h2{font-size:20px;line-height:1.05;letter-spacing:-.04em;margin:5px 0 0}.studio-copy{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 16px}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.persona-list{display:grid;gap:5px}.persona{width:100%;display:grid;grid-template-columns:44px 1fr 18px;gap:10px;align-items:center;text-align:left;border:0;background:transparent;border-radius:17px;padding:8px;cursor:pointer;transition:.2s var(--ease)}.persona:hover{background:rgba(127,127,127,.08)}.persona.active{background:var(--panel-strong);box-shadow:0 6px 22px rgba(0,0,0,.06)}
+.persona-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:white;font-size:12px;font-weight:780;letter-spacing:-.02em;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 12px rgba(0,0,0,.12)}.persona-copy{min-width:0}.persona-copy strong{display:block;font-size:13px;letter-spacing:-.02em}.persona-copy span{display:block;font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.persona-check{opacity:0;color:var(--blue);font-size:13px}.persona.active .persona-check{opacity:1}
+.mini-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.mini-metrics div{padding:10px 9px;border-radius:15px;background:rgba(127,127,127,.06);border:1px solid var(--line)}.mini-metrics strong{display:block;font-size:17px;line-height:1;letter-spacing:-.04em}.mini-metrics span{display:block;font-size:8px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.context-timeline{display:grid;gap:2px;margin-top:8px}.ctx-item{display:grid;grid-template-columns:35px 26px 1fr;gap:7px;align-items:start;padding:7px 3px;border-radius:12px}.ctx-time{font-size:8px;color:var(--muted);padding-top:5px}.ctx-icon{width:25px;height:25px;border-radius:8px;background:rgba(127,127,127,.09);display:grid;place-items:center;color:var(--muted)}.ctx-icon svg{width:13px;height:13px}.ctx-copy b{display:block;font-size:9.5px;line-height:1.2}.ctx-copy span{display:block;font-size:8.5px;line-height:1.3;color:var(--muted);margin-top:2px}
+.phone-stage{min-height:calc(100vh - 48px);display:grid;place-items:center}.phone-wrap{width:430px;height:897px;position:relative;transform-origin:center;filter:drop-shadow(var(--phone-shadow));transition:transform .25s var(--ease)}
+.phone-shell{position:absolute;inset:0;border-radius:57px;background:linear-gradient(151deg,#5b5d65 0%,#d9dadc 9%,#85878e 18%,#26282e 48%,#6f7178 77%,#c4c5c9 91%,#52545a);padding:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),inset 0 0 0 3px rgba(17,18,21,.82)}.phone-shell:before{content:"";position:absolute;inset:5px;border-radius:52px;background:#050506;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.side-key{position:absolute;z-index:2;background:linear-gradient(180deg,#92949a,#2b2d32 49%,#888a90);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}.action-key{left:-3px;top:168px;width:4px;height:39px;border-radius:4px 0 0 4px}.vol-up{left:-3px;top:226px;width:4px;height:67px;border-radius:4px 0 0 4px}.vol-down{left:-3px;top:302px;width:4px;height:67px;border-radius:4px 0 0 4px}.power-key{right:-3px;top:237px;width:4px;height:106px;border-radius:0 4px 4px 0}
+.screen{position:absolute;left:14px;top:11.5px;width:402px;height:874px;border-radius:49px;overflow:hidden;background:#000;isolation:isolate}.screen:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18);pointer-events:none;z-index:100}
+.wallpaper{position:absolute;inset:0;z-index:-10;overflow:hidden;background:#0a0b12;transition:background .55s var(--ease)}.wallpaper:before,.wallpaper:after{content:"";position:absolute;border-radius:50%;filter:blur(4px);transition:.6s var(--ease)}.wallpaper:before{width:480px;height:480px;right:-230px;top:-170px;background:radial-gradient(circle at 35% 35%,var(--wall-a,#8879ff),transparent 64%);opacity:.95}.wallpaper:after{width:520px;height:520px;left:-250px;bottom:-210px;background:radial-gradient(circle at 60% 40%,var(--wall-b,#1678ff),transparent 66%);opacity:.72}.wallpaper{background:linear-gradient(155deg,var(--wall-base,#171525),#08090d 62%,#030405)}
+html[data-theme="light"] .wallpaper{background:linear-gradient(155deg,var(--wall-light,#f0ecff),#dfeaff 58%,#d2e0f4)}html[data-theme="light"] .wallpaper:before{opacity:.55}html[data-theme="light"] .wallpaper:after{opacity:.43}
+.statusbar{position:absolute;inset:0 0 auto;height:57px;color:#fff;z-index:75;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.24);font-size:14px;font-weight:650;letter-spacing:-.02em}.status-time{position:absolute;left:29px;top:18px;min-width:54px;text-align:center}.status-icons{position:absolute;right:24px;top:19px;display:flex;align-items:center;gap:7px}.signal{height:11px;display:flex;align-items:flex-end;gap:2px}.signal i{width:3px;background:currentColor;border-radius:2px}.signal i:nth-child(1){height:4px}.signal i:nth-child(2){height:6px}.signal i:nth-child(3){height:8px}.signal i:nth-child(4){height:10px}.wifi{width:16px;height:11px;position:relative}.wifi:before,.wifi:after,.wifi i{content:"";position:absolute;left:50%;transform:translateX(-50%);border:1.5px solid currentColor;border-color:currentColor transparent transparent transparent;border-radius:50%}.wifi:before{width:15px;height:15px;top:0}.wifi:after{width:9px;height:9px;top:4px}.wifi i{width:3px;height:3px;background:currentColor;border:0;bottom:0}.battery{width:24px;height:11px;border:1.3px solid currentColor;border-radius:3px;position:relative;padding:1.5px}.battery:after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:5px;border-radius:0 2px 2px 0;background:currentColor;opacity:.55}.battery i{display:block;width:74%;height:100%;background:currentColor;border-radius:1px}
+.dynamic-island{position:absolute;z-index:85;top:10px;left:50%;transform:translateX(-50%);width:126px;height:37px;border-radius:22px;background:#000;box-shadow:0 0 0 .5px rgba(255,255,255,.05);transition:.42s var(--spring);overflow:hidden}.camera-dot{position:absolute;right:11px;top:12px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#1e4f82,#06080b 57%,#000 70%);transition:.2s}.island-content{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:10px;font-weight:650;opacity:0;transform:scale(.92);transition:.2s}.island-orb{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#8c7dff,#3c82ff)}.island-orb svg{width:10px;height:10px}.dynamic-island.active{width:218px;height:48px;border-radius:25px}.dynamic-island.active .camera-dot{opacity:0}.dynamic-island.active .island-content{opacity:1;transform:scale(1)}
+.home-viewport{position:absolute;inset:0;overflow:hidden}.home-pages{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.home-pages::-webkit-scrollbar,.widget-shelf::-webkit-scrollbar{display:none}.home-page{flex:0 0 100%;height:100%;scroll-snap-align:start;padding:61px 16px 116px;display:flex;flex-direction:column;overflow:hidden}
+.page-header{height:64px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 4px 11px;color:#fff;text-shadow:0 1px 13px rgba(0,0,0,.23)}html[data-theme="light"] .page-header{color:#fff}.page-greeting small{display:block;font-size:11px;font-weight:560;opacity:.8}.page-greeting h2{font-size:28px;line-height:.98;margin:4px 0 0;letter-spacing:-.052em;font-weight:720}.context-pulse{width:38px;height:38px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);display:grid;place-items:center;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12);cursor:pointer}.context-pulse svg{width:17px;height:17px}.context-pulse:active{transform:scale(.94)}
+.widget{position:relative;overflow:hidden;border-radius:24px;color:var(--widget-ink,#fff);background:var(--widget-bg,rgba(20,21,27,.70));border:1px solid rgba(255,255,255,.13);box-shadow:0 14px 38px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.10);isolation:isolate;transition:transform .35s var(--spring),opacity .3s var(--ease),filter .3s}.widget:active{transform:scale(.985)}.widget.changed{animation:widgetPulse .75s var(--ease)}@keyframes widgetPulse{0%{box-shadow:0 14px 38px rgba(0,0,0,.13),0 0 0 0 rgba(255,255,255,.28)}55%{box-shadow:0 14px 38px rgba(0,0,0,.16),0 0 0 5px rgba(255,255,255,.12)}100%{box-shadow:0 14px 38px rgba(0,0,0,.13),0 0 0 0 rgba(255,255,255,0)}}
+.widget.glass{background:linear-gradient(145deg,rgba(25,26,31,.70),rgba(14,15,19,.52));backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%)}html[data-theme="light"] .widget.glass{--widget-ink:#15151a;background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,255,255,.51));border-color:rgba(255,255,255,.62);box-shadow:0 15px 38px rgba(60,64,76,.12),inset 0 1px 0 rgba(255,255,255,.70)}
+.hero-widget{height:198px;flex:0 0 198px}.two-up{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:11px}.small-widget{height:145px}.shelf-block{margin-top:11px;min-height:181px}.shelf-head{height:31px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.22)}.shelf-head b{font-size:12px;font-weight:650}.shelf-head span{font-size:10px;opacity:.72}.widget-shelf{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding:1px 23px 5px 0}.shelf-card{flex:0 0 248px;height:145px;scroll-snap-align:start}.shelf-card.compact{flex-basis:182px}
+.widget-pad{position:absolute;inset:0;padding:15px;display:flex;flex-direction:column}.widget-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.widget-source{display:flex;align-items:center;gap:6px;min-width:0;font-size:9px;font-weight:760;letter-spacing:.055em;text-transform:uppercase;opacity:.72}.source-icon{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:rgba(255,255,255,.13)}.source-icon svg{width:11px;height:11px}.widget-badge{font-size:8px;font-weight:750;padding:4px 7px;border-radius:999px;background:rgba(255,255,255,.13);white-space:nowrap}.widget-title{font-size:20px;line-height:1.05;letter-spacing:-.04em;font-weight:720;margin-top:10px}.small-widget .widget-title{font-size:16px;margin-top:8px}.shelf-card .widget-title{font-size:17px}.widget-body{font-size:10.5px;line-height:1.34;opacity:.73;margin-top:5px;max-width:95%}.small-widget .widget-body{font-size:9.5px}.widget-footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}.widget-meta{font-size:9px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.widget-action{min-height:30px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:#15151a;padding:7px 11px;font-size:9.5px;line-height:1;font-weight:700;display:inline-flex;align-items:center;gap:5px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.08);transition:.18s var(--ease);white-space:nowrap}.widget-action svg{width:12px;height:12px}.widget-action:active{transform:scale(.95)}.widget-action.dark{background:rgba(20,20,23,.78);color:#fff}.widget-action.success{background:#30d158;color:#07180d}
+.brief-widget{--widget-bg:linear-gradient(145deg,rgba(21,20,30,.76),rgba(31,28,61,.61));background:var(--widget-bg)}.brief-glow{position:absolute;width:250px;height:250px;border-radius:50%;right:-110px;top:-115px;background:radial-gradient(circle,rgba(131,111,255,.65),transparent 68%);filter:blur(3px);z-index:-1}.brief-title{font-size:24px;line-height:1.02;letter-spacing:-.045em;font-weight:720;margin-top:11px;max-width:90%}.brief-points{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:auto}.brief-point{min-width:0;padding:8px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}.brief-point strong{display:block;font-size:11px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brief-point span{display:block;font-size:8px;opacity:.62;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html[data-theme="light"] .brief-widget{--widget-ink:#fff;background:linear-gradient(145deg,rgba(37,35,55,.86),rgba(83,70,163,.72))}
+.commute-widget{--widget-bg:linear-gradient(145deg,#144d43,#17363e)}.mini-map{position:absolute;inset:0;opacity:.5}.mini-map .road{position:absolute;border:1.7px solid rgba(255,255,255,.37);border-radius:50%;transform:rotate(-18deg)}.mini-map .r1{width:130px;height:62px;right:-40px;top:15px}.mini-map .r2{width:115px;height:50px;right:-36px;top:45px}.route-line{position:absolute;right:24px;top:45px;width:52px;height:44px;border-right:3px solid rgba(255,255,255,.9);border-bottom:3px solid rgba(255,255,255,.9);border-radius:0 0 16px 0;transform:rotate(14deg)}.route-pin{position:absolute;width:9px;height:9px;background:#fff;border-radius:50%;right:20px;top:86px;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+.project-widget{--widget-bg:linear-gradient(145deg,#4a347d,#252850)}.progress-track{height:5px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:8px}.progress-fill{height:100%;border-radius:inherit;background:#fff;transition:width .45s var(--ease)}
+.whatsapp-widget{--widget-bg:linear-gradient(145deg,#173c32,#102a25)}.chat-preview{display:grid;gap:5px;margin-top:8px}.chat-line{display:flex;gap:6px;align-items:flex-start}.mini-avatar{width:19px;height:19px;flex:0 0 19px;border-radius:50%;display:grid;place-items:center;font-size:7px;font-weight:760;color:#fff;background:linear-gradient(145deg,#ff8b63,#7b5cff);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}.mini-avatar.alt{background:linear-gradient(145deg,#32c8a2,#2e76ff)}.chat-bubble{font-size:8.7px;line-height:1.22;background:rgba(255,255,255,.08);padding:5px 7px;border-radius:9px 9px 9px 3px;max-width:165px}.chat-name{font-weight:700;color:#7de5b0;margin-right:3px}
+.booking-widget{--widget-bg:linear-gradient(145deg,#211b2d,#17121d)}.poster-art{position:absolute;right:0;top:0;width:45%;height:100%;overflow:hidden;background:linear-gradient(165deg,#35165d,#0b0d18 65%)}.poster-art:before{content:"";position:absolute;width:125px;height:125px;border-radius:50%;right:-36px;top:-18px;background:radial-gradient(circle at 35% 35%,#f96a8b,transparent 58%);box-shadow:-45px 75px 0 -26px #5a76ff;filter:blur(.2px)}.poster-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#211b2d 0,transparent 50%),linear-gradient(0deg,rgba(0,0,0,.22),transparent 60%)}.booking-copy{width:63%;z-index:2}.rating-row{display:flex;align-items:center;gap:5px;font-size:8.5px;opacity:.68;margin-top:6px}.seat-dot{width:5px;height:5px;border-radius:50%;background:#ff4f7a}.booking-venue{font-size:9px;line-height:1.25;opacity:.68;margin-top:5px}
+.media-widget{--widget-bg:linear-gradient(145deg,#202126,#111216)}.album-art{width:54px;height:54px;border-radius:13px;margin-top:9px;background:radial-gradient(circle at 72% 25%,#cb8cff,transparent 30%),radial-gradient(circle at 28% 76%,#31bfff,transparent 31%),linear-gradient(145deg,#312c51,#0d111a);box-shadow:0 9px 22px rgba(0,0,0,.2);position:relative}.album-art:after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;border:4px solid rgba(255,255,255,.82);left:50%;top:50%;transform:translate(-50%,-50%)}.equalizer{display:flex;align-items:flex-end;gap:2px;height:12px}.equalizer i{width:2px;background:#fff;border-radius:2px;animation:eq 1.1s ease-in-out infinite alternate}.equalizer i:nth-child(1){height:4px}.equalizer i:nth-child(2){height:10px;animation-delay:.13s}.equalizer i:nth-child(3){height:7px;animation-delay:.25s}.equalizer i:nth-child(4){height:12px;animation-delay:.38s}@keyframes eq{to{height:3px}}
+.calendar-widget{--widget-bg:linear-gradient(145deg,#265ab6,#203f7f)}.calendar-date{font-size:38px;line-height:.88;font-weight:760;letter-spacing:-.055em;margin-top:8px}.calendar-date small{display:block;font-size:8px;letter-spacing:.09em;text-transform:uppercase;opacity:.7;margin-bottom:5px}.calendar-event{margin-top:auto;padding:7px 8px;border-radius:11px;background:rgba(255,255,255,.1);font-size:8.7px;line-height:1.23}.calendar-event b{display:block;font-size:9.5px}
+.health-widget{--widget-bg:linear-gradient(145deg,#72324c,#3d2536)}.health-ring{width:54px;height:54px;border-radius:50%;background:conic-gradient(#ff768d 0 72%,rgba(255,255,255,.13) 72%);display:grid;place-items:center;margin-top:10px}.health-ring:after{content:"";width:41px;height:41px;border-radius:50%;background:#543047}.clinic-widget{--widget-bg:linear-gradient(145deg,#164b55,#173741)}
+.travel-widget{--widget-bg:linear-gradient(145deg,#24466f,#233150)}.boarding-line{display:flex;align-items:center;gap:6px;margin-top:9px}.airport-code{font-size:22px;font-weight:750;letter-spacing:-.04em}.plane-track{flex:1;height:1px;background:rgba(255,255,255,.25);position:relative}.plane-track svg{position:absolute;width:15px;height:15px;left:50%;top:50%;transform:translate(-50%,-50%);background:#2f4467;padding:2px;border-radius:50%}.travel-meta{display:flex;gap:12px;margin-top:8px}.travel-meta div strong{display:block;font-size:10px}.travel-meta div span{font-size:8px;opacity:.64}
+.finance-widget{--widget-bg:linear-gradient(145deg,#17443c,#1c3133)}.sparkline{height:38px;margin-top:7px}.sparkline svg{width:100%;height:100%}.sparkline path{fill:none;stroke:#7ee5b5;stroke-width:2;stroke-linecap:round}
+.place-widget{--widget-bg:linear-gradient(145deg,#603745,#302936)}.place-art{position:absolute;right:-20px;bottom:-18px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffa269,transparent 37%),radial-gradient(circle at 65% 60%,#e6497f,transparent 42%),#4f3042;opacity:.9}.place-copy{max-width:66%;z-index:2}
+.home-chrome{position:absolute;left:0;right:0;bottom:0;height:112px;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:13px;pointer-events:none}.page-dots{display:flex;align-items:center;gap:5px;margin-bottom:9px;pointer-events:auto}.page-dot{border:0;width:5px;height:5px;padding:0;border-radius:50%;background:rgba(255,255,255,.42);box-shadow:0 1px 4px rgba(0,0,0,.15);cursor:pointer;transition:.2s}.page-dot.active{background:#fff;transform:scale(1.08)}.dock{width:355px;height:75px;border-radius:27px;display:flex;align-items:center;justify-content:space-around;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);box-shadow:0 16px 34px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.14);pointer-events:auto}.dock-icon{width:54px;height:54px;border:0;border-radius:14px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 5px 13px rgba(0,0,0,.13);cursor:pointer;transition:.18s var(--spring)}.dock-icon:active{transform:scale(.88)}.dock-icon svg{width:26px;height:26px}.phone-app{background:linear-gradient(#61e478,#20b847)}.wa-app{background:linear-gradient(#3eea75,#1db954)}.maps-app{background:linear-gradient(145deg,#6dd7ff,#3c7cff 65%,#57d77b)}.ambient-app{background:linear-gradient(145deg,#9a85ff,#4a49df)}.home-indicator{width:135px;height:5px;border-radius:99px;background:#fff;opacity:.9;margin-top:7px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.sheet-backdrop{position:absolute;inset:0;z-index:95;background:rgba(0,0,0,.15);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:.25s var(--ease)}.sheet-backdrop.show{opacity:1;pointer-events:auto}.ios-sheet{width:100%;max-height:74%;overflow:auto;color:var(--ink);background:color-mix(in srgb,var(--panel-strong) 95%,transparent);border-radius:31px 31px 0 0;padding:8px 17px 30px;box-shadow:0 -25px 65px rgba(0,0,0,.22);backdrop-filter:blur(38px) saturate(175%);-webkit-backdrop-filter:blur(38px) saturate(175%);transform:translateY(100%);transition:.45s var(--spring)}.sheet-backdrop.show .ios-sheet{transform:none}.ios-sheet::-webkit-scrollbar{width:0}.sheet-grabber{width:36px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 17px}.sheet-source{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;color:var(--muted)}.sheet-source-icon{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(127,127,127,.09)}.sheet-source-icon svg{width:15px;height:15px}.sheet-title{font-size:25px;line-height:1.02;letter-spacing:-.045em;margin:9px 0 7px}.sheet-copy{font-size:12px;line-height:1.45;color:var(--muted);margin:0 0 14px}.sheet-section{padding:11px 0;border-top:1px solid var(--line)}.sheet-section:first-of-type{border-top:0}.context-proof{display:grid;gap:7px}.proof-row{display:grid;grid-template-columns:32px 1fr;gap:9px;align-items:start}.proof-icon{width:30px;height:30px;border-radius:9px;background:rgba(127,127,127,.08);display:grid;place-items:center;color:var(--muted)}.proof-icon svg{width:14px;height:14px}.proof-row strong{display:block;font-size:11px}.proof-row span{display:block;font-size:10px;color:var(--muted);line-height:1.3;margin-top:2px}.sheet-actions{display:flex;gap:8px;margin-top:14px}.sheet-button{flex:1;min-height:44px;border:0;border-radius:14px;background:rgba(127,127,127,.10);font-size:11px;font-weight:700;cursor:pointer}.sheet-button.primary{background:var(--blue);color:#fff}.sheet-button.green{background:#2dc95f;color:#071c0e}.sheet-button:active{transform:scale(.98)}
+.booking-sheet-hero{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center;margin-bottom:12px}.sheet-poster{width:78px;height:102px;border-radius:15px;background:linear-gradient(165deg,#4e247b,#10131d 68%);position:relative;overflow:hidden;box-shadow:0 12px 24px rgba(0,0,0,.16)}.sheet-poster:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-37px;top:-12px;background:radial-gradient(circle at 35% 35%,#ff6a8b,transparent 58%);box-shadow:-42px 74px 0 -26px #607dff}.sheet-poster:after{content:"ECHOES\A AT ORION";white-space:pre;position:absolute;left:9px;bottom:10px;font-size:8px;font-weight:800;letter-spacing:.05em;color:white}.showtime-row{display:flex;gap:7px;overflow-x:auto}.showtime-row::-webkit-scrollbar{display:none}.showtime{flex:0 0 auto;border:1px solid var(--line);background:rgba(127,127,127,.06);border-radius:12px;padding:8px 10px;font-size:10px;font-weight:700}.showtime.selected{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue)}
+.whatsapp-sheet{background:#e9f5ec;border-radius:18px;padding:12px;color:#172019}.whatsapp-sheet .bubble{max-width:84%;padding:8px 10px;border-radius:12px 12px 12px 4px;background:#fff;font-size:10.5px;line-height:1.35;box-shadow:0 2px 5px rgba(0,0,0,.05);margin-bottom:6px}.whatsapp-sheet .bubble.me{margin-left:auto;border-radius:12px 12px 4px 12px;background:#d8ffc8}.wa-compose{margin-top:9px;display:flex;gap:7px}.wa-input{flex:1;border-radius:999px;background:#fff;padding:10px 12px;font-size:10px;color:#3d4b42}.wa-send{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#20bd5a;color:#fff;border:0}.wa-send svg{width:16px;height:16px}
+.toast{position:absolute;z-index:110;left:50%;bottom:104px;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:rgba(17,17,20,.85);color:#fff;border:1px solid rgba(255,255,255,.08);padding:8px 11px;border-radius:999px;font-size:9px;font-weight:650;backdrop-filter:blur(16px);transition:.25s var(--ease);white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+.control-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.icon-control{width:36px;height:36px;border:1px solid var(--line);background:rgba(127,127,127,.07);border-radius:12px;display:grid;place-items:center;cursor:pointer}.icon-control svg{width:14px;height:14px}.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.control{min-height:41px;border:1px solid var(--line);background:rgba(127,127,127,.06);border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:10px;font-weight:700;cursor:pointer}.control svg{width:13px;height:13px}.control.primary{background:var(--ink);color:var(--studio2);border-color:transparent}.demo-progress{height:5px;border-radius:99px;background:rgba(127,127,127,.08);overflow:hidden;margin-top:9px}.demo-progress i{display:block;height:100%;width:0;background:var(--blue);border-radius:inherit;transition:.45s var(--ease)}
+.event-list{display:grid;gap:7px;margin-top:9px}.event-btn{width:100%;display:grid;grid-template-columns:31px 1fr auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:rgba(127,127,127,.055);border-radius:15px;padding:9px;cursor:pointer;transition:.18s var(--ease)}.event-btn:hover{transform:translateY(-1px);background:rgba(127,127,127,.09)}.event-icon{width:31px;height:31px;border-radius:10px;background:rgba(127,127,127,.08);display:grid;place-items:center;color:var(--muted)}.event-icon svg{width:15px;height:15px}.event-copy b{display:block;font-size:10.5px}.event-copy span{display:block;font-size:9px;line-height:1.3;color:var(--muted);margin-top:2px}.event-arrow{color:var(--muted)}.event-arrow svg{width:13px;height:13px}.segmented{display:grid;grid-template-columns:1fr 1fr;background:rgba(127,127,127,.08);padding:3px;border-radius:12px;margin-top:9px}.segmented button{border:0;background:transparent;border-radius:9px;padding:7px;font-size:10px;font-weight:700;color:var(--muted);cursor:pointer}.segmented button.active{background:var(--panel-strong);color:var(--ink);box-shadow:0 2px 7px rgba(0,0,0,.07)}.demo-notes{display:grid;gap:7px;margin-top:9px}.demo-note{display:grid;grid-template-columns:20px 1fr;gap:7px;font-size:9.5px;line-height:1.35;color:var(--muted)}.demo-note i{width:20px;height:20px;border-radius:7px;background:rgba(127,127,127,.08);display:grid;place-items:center;color:var(--blue);font-style:normal;font-size:9px;font-weight:800}
+body.presentation .persona-panel,body.presentation .control-panel{display:none}body.presentation .studio-shell{grid-template-columns:1fr;padding:0}body.presentation .phone-stage{min-height:100vh}.presentation .phone-wrap{transform:scale(1.06)!important}
+@media(max-width:1080px){body{overflow:auto}.studio-shell{grid-template-columns:1fr;justify-items:center;padding:12px}.studio-panel{display:none}.phone-stage{min-height:auto;width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+/* Automatic legibility on the light wallpaper, mirroring iOS system chrome behavior. */
+html[data-theme="light"] .statusbar,
+html[data-theme="light"] .page-header,
+html[data-theme="light"] .shelf-head{color:#17171b;text-shadow:0 1px 8px rgba(255,255,255,.35)}
+html[data-theme="light"] .page-dot{background:rgba(20,20,24,.28)}
+html[data-theme="light"] .page-dot.active{background:#202024}
+html[data-theme="light"] .home-indicator{background:#17171b;opacity:.78}
+.widget-source{flex:1;min-width:0}.widget-source>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.widget-badge{flex:0 0 auto}
+/* Keep high-density small widgets glanceable rather than allowing content to push actions off-screen. */
+.small-widget .widget-pad{padding:13px}
+.small-widget.project-widget .progress-track{display:none}
+.small-widget.project-widget .widget-title{font-size:15px;line-height:1.02}
+.small-widget.project-widget .widget-body{font-size:8.7px;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.shelf-card .widget-source{font-size:8px}.shelf-card .widget-badge{font-size:7.5px;padding:4px 6px}
+
+</style>
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.7 4.8 2.5 6.6 7.4 7.5-4.9.8-6.7 2.7-7.4 7.5-.8-4.8-2.7-6.7-7.5-7.5 4.8-.9 6.7-2.7 7.5-7.5Z" fill="currentColor"/><path d="M18.2 3.8c.3 2.1 1.1 2.9 3.3 3.3-2.2.4-3 1.2-3.3 3.3-.4-2.1-1.2-2.9-3.3-3.3 2.1-.4 2.9-1.2 3.3-3.3Z" fill="currentColor" opacity=".7"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 4.5h16v11H9.5L4 20v-15.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3.1a8.7 8.7 0 0 0-7.5 13.1L3.3 21l4.9-1.2A8.7 8.7 0 1 0 12 3.1Z" fill="currentColor"/><path d="M9.2 7.8c-.3-.6-.5-.6-.8-.6h-.5c-.3 0-.7.1-.9.5-.3.4-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.3 3.6 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.2-.4-.3-.8-.5l-2.5-1.2c-.4-.2-.7-.2-1 .2l-1.2 1.4c-.2.3-.5.3-.9.1a7.1 7.1 0 0 1-2.1-1.3A7.8 7.8 0 0 1 9.1 13c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.2 0-.5-.1-.7L9.2 7.8Z" fill="#fff"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><path d="M6.3 4.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Zm11.4 10a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.8 7h5.4a3 3 0 0 1 0 6H9.6a2.8 2.8 0 0 0 0 5.6H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6.5h16v13H4v-13Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 3.8v4M16.5 3.8v4M4.3 10h15.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7h16v3.1a2.4 2.4 0 0 0 0 4.8V18H4v-3.1a2.4 2.4 0 0 0 0-4.8V7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8.8v6.4" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.6 2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M9 6.4 17 12l-8 5.6V6.4Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 6h3v12H8zM13 6h3v12h-3z" fill="currentColor"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0v5.5a2 2 0 0 1-2 2h-2v-7h4M5 12v7h4v-7H5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4V6Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m5.3 7.3 6.7 5.1 6.7-5.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="m3.5 13.1 7.2-1.5 4.8-7.1 2.1.7-2.2 6.1 4.8-.9 1.5 1.3-5.1 2.6-2 5.4-1.8.4.3-5.1-5.5 1.2-1.6 2.1Z" fill="currentColor"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5.2 10.2 7 6.5h10l1.8 3.7 1.2 1.6V18h-2v-2H6v2H4v-6.2l1.2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.3 13.1h1.2M15.5 13.1h1.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-location" viewBox="0 0 24 24"><path d="M12 21s6-5.8 6-11a6 6 0 1 0-12 0c0 5.2 6 11 6 11Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.4v5l3.4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 12h10M13 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m6.5 12.3 3.5 3.6 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><path d="M7 4h10v16H7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 8.5h5M9.5 12h5M9.5 15.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M4 18v-7h3.4a3 3 0 0 1 3 3h9.6v4M4 15h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="10" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.1-7-9.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 7 3.4C19 15.9 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 18V9M10 18V5M15 18v-6M20 18V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.4 4.3 10 8 8.5 9.7c.8 1.9 2.2 3.3 4.1 4.1l1.7-1.5 3.6 2.6-.8 3c-.2.8-1 1.3-1.8 1.2C8.4 18.2 4.2 14 3.3 7.1c-.1-.8.4-1.6 1.2-1.8l2.9-1Z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="studio-shell">
+  <aside class="studio-panel persona-panel" aria-label="Demo personas">
+    <div class="studio-kicker">Ambient prototype</div>
+    <h1>Sentient Home</h1>
+    <p class="studio-copy">Three people. Three different lives. The home screen composes itself from the last 24 hours of local context.</p>
+    <div id="personaList" class="persona-list"></div>
+    <div class="divider"></div>
+    <div class="mini-metrics">
+      <div><strong id="memoryCount">0</strong><span>memories</span></div>
+      <div><strong id="sourceCount">0</strong><span>context sources</span></div>
+      <div><strong id="actionCount">0</strong><span>available actions</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="section-label">Past 24 hours</div>
+    <div id="contextTimeline" class="context-timeline"></div>
+  </aside>
+
+  <main class="phone-stage">
+    <div class="phone-wrap" id="phoneWrap">
+      <div class="phone-shell">
+        <i class="side-key action-key"></i><i class="side-key vol-up"></i><i class="side-key vol-down"></i><i class="side-key power-key"></i>
+        <div class="screen" id="screen">
+          <div class="wallpaper" id="wallpaper"></div>
+          <div class="statusbar">
+            <div class="status-time" id="statusTime">9:41</div>
+            <div class="status-icons"><div class="signal"><i></i><i></i><i></i><i></i></div><div class="wifi"><i></i></div><div class="battery"><i></i></div></div>
+          </div>
+          <div class="dynamic-island" id="dynamicIsland">
+            <div class="camera-dot"></div>
+            <div class="island-content"><span class="island-orb"><svg><use href="#i-spark"></use></svg></span><span id="islandText">Updating home</span></div>
+          </div>
+
+          <div class="home-viewport" id="homeViewport">
+            <div class="home-pages" id="homePages"></div>
+          </div>
+
+          <div class="home-chrome">
+            <div class="page-dots" id="pageDots"></div>
+            <div class="dock">
+              <button class="dock-icon phone-app" data-dock-action="phone" aria-label="Phone"><svg><use href="#i-phone"></use></svg></button>
+              <button class="dock-icon wa-app" data-dock-action="whatsapp" aria-label="WhatsApp"><svg><use href="#i-whatsapp"></use></svg></button>
+              <button class="dock-icon maps-app" data-dock-action="maps" aria-label="Maps"><svg><use href="#i-route"></use></svg></button>
+              <button class="dock-icon ambient-app" data-dock-action="brief" aria-label="Ambient"><svg><use href="#i-spark"></use></svg></button>
+            </div>
+            <div class="home-indicator"></div>
+          </div>
+
+          <div class="sheet-backdrop" id="sheetBackdrop">
+            <div class="ios-sheet" id="iosSheet" role="dialog" aria-modal="true">
+              <div class="sheet-grabber"></div>
+              <div id="sheetContent"></div>
+            </div>
+          </div>
+          <div class="toast" id="toast"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="studio-panel control-panel" aria-label="Demo controls">
+    <div class="control-head">
+      <div><div class="studio-kicker">Presenter controls</div><h2 id="demoStoryTitle">Morning story</h2></div>
+      <button class="icon-control" id="presentBtn" title="Presentation mode"><svg><use href="#i-play"></use></svg></button>
+    </div>
+    <p class="studio-copy" id="demoStoryCopy"></p>
+
+    <div class="control-grid">
+      <button class="control primary" id="playBtn"><svg><use href="#i-play"></use></svg><span>Play demo</span></button>
+      <button class="control" id="nextBtn"><svg><use href="#i-arrow"></use></svg><span>Next beat</span></button>
+    </div>
+    <div class="demo-progress"><i id="demoProgress"></i></div>
+
+    <div class="divider"></div>
+    <div class="section-label">Context inputs</div>
+    <div class="event-list" id="eventList"></div>
+
+    <div class="divider"></div>
+    <div class="section-label">Appearance</div>
+    <div class="segmented">
+      <button id="lightBtn">Light</button><button id="darkBtn" class="active">Dark</button>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-label">What to notice</div>
+    <div class="demo-notes" id="demoNotes"></div>
+  </aside>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const icon=n=>`<svg aria-hidden="true"><use href="#i-${n}"></use></svg>`;
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+
+const people={
+  arjun:{
+    name:'Arjun',initials:'AK',role:'Student · builder',time:'09:02',memories:46,sources:9,actions:12,
+    palette:{a:'#7768ff',b:'#1678ff',base:'#171525',light:'#efeaff'},avatar:'linear-gradient(145deg,#7466ff,#258dff)',
+    storyTitle:'Morning → tonight',storyCopy:'A WhatsApp plan becomes a real booking option, while commute and project context keep changing underneath it.',
+    notes:['No assistant chat: the home screen changes itself.','WhatsApp + calendar + location become one useful object.','Actions are direct: Book seat, Send build, Start route.'],
+    context:[
+      {t:'08:54',icon:'message',app:'WhatsApp · Film gang',text:'Priya: “Echoes at Orion tonight? 8:40 works for me.”'},
+      {t:'08:46',icon:'message',app:'WhatsApp · Aarav',text:'Asked for the latest local-AI prototype before lab.'},
+      {t:'08:11',icon:'route',app:'Maps',text:'Campus route is usually 27–31 min at this hour.'},
+      {t:'07:58',icon:'calendar',app:'Calendar',text:'Signals lab 09:30 · Project sync 17:15.'},
+      {t:'23:42',icon:'spark',app:'Files',text:'Prototype build 0.8.3 completed successfully.'},
+      {t:'22:28',icon:'search',app:'Safari',text:'Looked up “Echoes at Orion runtime” after the group chat.'},
+      {t:'21:21',icon:'headphones',app:'Spotify',text:'AirPods → Focus Mix, repeated on 9 of the last 11 evenings.'},
+      {t:'18:18',icon:'location',app:'Location',text:'City Centre is on the route home from campus.'},
+      {t:'14:06',icon:'brief',app:'Notes',text:'Saved two demo ideas: ambient memory and adaptive widgets.'}
+    ],
+    demo:['show_chat','traffic','build_ping','airpods'],
+    events:[
+      {id:'show_chat',icon:'whatsapp',title:'Film group confirms 8:40',copy:'A WhatsApp thread becomes actionable entertainment context.'},
+      {id:'traffic',icon:'route',title:'Traffic adds 9 minutes',copy:'The commute widget changes priority and timing.'},
+      {id:'build_ping',icon:'message',title:'Aarav follows up',copy:'The existing project widget absorbs the message.'},
+      {id:'airpods',icon:'headphones',title:'AirPods connect',copy:'A learned evening routine becomes visible.'}
+    ],
+    state:{
+      greeting:'Good morning',subtitle:'Friday · Durgapur',
+      pages:[
+        {name:'Now',hero:'brief_now',row:['commute','project'],shelf:['whatsapp','booking','music']},
+        {name:'Later',hero:'brief_later',row:['calendar','people'],shelf:['place','search_show','notes']}
+      ],
+      widgets:{
+        brief_now:{kind:'brief',source:'Ambient',icon:'spark',badge:'ON DEVICE',title:'Three things are shaping your morning.',body:'You have a comfortable lab window, one prototype handoff, and a film plan that may settle itself.',points:[['28 min','campus'],['1 reply','Aarav'],['8:40','film plan']]},
+        commute:{kind:'commute',source:'Maps',icon:'route',badge:'NORMAL',title:'Leave by 9:00',body:'29 min to campus',meta:'Arrive 9:29 · Lab 9:30',action:{label:'Start route',type:'route'},proofs:[['route','Maps','Your last 6 weekday trips averaged 29 min.'],['calendar','Calendar','Signals lab starts at 09:30.']]},
+        project:{kind:'project',source:'Files + WhatsApp',icon:'spark',badge:'READY',title:'Prototype 0.8.3',body:'Last night’s build is ready. Aarav asked for it this morning.',meta:'Built 23:42',progress:92,action:{label:'Send build',type:'send'},proofs:[['spark','Files','Build 0.8.3 completed at 23:42.'],['whatsapp','WhatsApp','Aarav asked for the latest build at 08:46.']]},
+        whatsapp:{kind:'whatsapp',source:'WhatsApp',icon:'whatsapp',badge:'FILM GANG',title:'Tonight is taking shape',messages:[['Priya','Echoes at Orion tonight?','a'],['Rohan','8:40 works for me','b']],meta:'4 unread',action:{label:'Reply “8:40 works”',type:'reply',reply:'8:40 works for me. I’m in.'},proofs:[['whatsapp','Film gang','Priya suggested the show; Rohan confirmed 8:40.']]},
+        booking:{kind:'booking',source:'BookMyShow',icon:'ticket',badge:'MATCH',title:'Echoes at Orion',body:'PVR · City Centre · 8:40 PM',meta:'3 friends are in · ₹290',action:{label:'Book 1 seat',type:'book'},hidden:true,proofs:[['whatsapp','WhatsApp','Your group is converging on the 8:40 PM show.'],['calendar','Calendar','Nothing on your calendar after 18:00.'],['location','Location','City Centre is 11 min off your usual route home.']]},
+        music:{kind:'media',source:'Spotify',icon:'headphones',badge:'ROUTINE',title:'Focus Mix',body:'The playlist you usually start when these AirPods connect.',meta:'9 of 11 evenings',action:{label:'Play',type:'play'},hidden:true},
+        brief_later:{kind:'brief',source:'Ambient',icon:'spark',badge:'LATER',title:'Your evening has room.',body:'Project sync ends at 17:45. City Centre is on the way home, so the film plan doesn’t create a detour.',points:[['17:15','sync'],['18:00','free'],['11 min','detour']]},
+        calendar:{kind:'calendar',source:'Calendar',icon:'calendar',month:'OCT',date:'10',event:'Project sync · 5:15 PM',meta:'30 min · Remote',action:{label:'Open day',type:'calendar'}},
+        people:{kind:'whatsapp',source:'People',icon:'message',badge:'3 THREADS',title:'Close loops',messages:[['Aarav','prototype build','a'],['Film gang','tonight · 8:40?','b']],meta:'Home group is quiet',action:{label:'Open WhatsApp',type:'reply',reply:'Sounds good.'}},
+        place:{kind:'place',source:'Around you',icon:'location',badge:'ON ROUTE',title:'City Centre',body:'Film, coffee and dinner are clustered within a 4-minute walk.',meta:'18:22 if you leave after sync',action:{label:'See route',type:'route'}},
+        search_show:{kind:'generic',source:'Safari',icon:'search',badge:'RECENT',title:'Echoes at Orion',body:'2h 08m · sci-fi drama · 8.4 audience score',meta:'Searched last night',action:{label:'View details',type:'open'}},
+        notes:{kind:'generic',source:'Notes',icon:'brief',badge:'2 IDEAS',title:'Prototype notes',body:'Ambient memory · adaptive widgets',meta:'Updated 14:06 yesterday',action:{label:'Open',type:'open'}}
+      }
+    }
+  },
+  maya:{
+    name:'Maya',initials:'MR',role:'Product designer · city day',time:'13:41',memories:63,sources:10,actions:14,
+    palette:{a:'#fb6a9b',b:'#9b63ff',base:'#25131f',light:'#fff0f5'},avatar:'linear-gradient(145deg,#ff7d75,#c24cff)',
+    storyTitle:'Afternoon flow',storyCopy:'The home screen understands a clinic appointment, a friend, a canceled client review, and a dinner plan as one continuous afternoon.',
+    notes:['The same widget changes instead of multiplying notifications.','Health, messages and route context combine at the right moment.','Recommendations remain glanceable; detail stays in sheets.'],
+    context:[
+      {t:'13:33',icon:'whatsapp',app:'WhatsApp · Nora',text:'“Can we do 3:30? Also The Lantern Sessions has two seats left.”'},
+      {t:'12:58',icon:'calendar',app:'Calendar',text:'Client review 14:00–15:00 · Clinic 16:00.'},
+      {t:'11:47',icon:'mail',app:'Mail',text:'Client says review may move if legal approval slips.'},
+      {t:'10:32',icon:'heart',app:'Health',text:'Clinic check-in becomes available 30 minutes before arrival.'},
+      {t:'09:18',icon:'route',app:'Maps',text:'Clinic is 31–36 min from studio at this time.'},
+      {t:'08:52',icon:'bag',app:'Reminders',text:'Prescription refill is due tomorrow.'},
+      {t:'21:44',icon:'location',app:'Maps',text:'Saved “The Lantern Sessions” venue near Park Street.'},
+      {t:'20:09',icon:'message',app:'WhatsApp',text:'Nora shared the show poster and suggested dinner after.'},
+      {t:'18:34',icon:'spark',app:'Figma',text:'Client prototype exported and shared.'},
+      {t:'17:10',icon:'car',app:'Uber',text:'Usual clinic ride pickup takes ~7 minutes.'}
+    ],
+    demo:['client_cancel','nora_show','clinic_open','dinner_plan'],
+    events:[
+      {id:'client_cancel',icon:'calendar',title:'Client review cancels',copy:'A clean 2 PM slot opens and the day is recomposed.'},
+      {id:'nora_show',icon:'whatsapp',title:'Nora confirms the show',copy:'The show thread becomes a booking option without opening chat.'},
+      {id:'clinic_open',icon:'heart',title:'Clinic check-in opens',copy:'Health becomes actionable at the exact useful moment.'},
+      {id:'dinner_plan',icon:'location',title:'Dinner plan lands',copy:'A nearby reservation appears after the show.'}
+    ],
+    state:{
+      greeting:'Good afternoon',subtitle:'Friday · Kolkata',
+      pages:[
+        {name:'Now',hero:'brief_now',row:['schedule','clinic'],shelf:['nora','show','ride']},
+        {name:'Later',hero:'brief_later',row:['refill','design'],shelf:['dinner','calendar','place']}
+      ],
+      widgets:{
+        brief_now:{kind:'brief',source:'Ambient',icon:'spark',badge:'ON DEVICE',title:'Your afternoon is tight, but fixable.',body:'The client review, Nora and your clinic overlap only if everything stays exactly where it is.',points:[['2–3','review'],['3:30','Nora'],['4:00','clinic']]},
+        schedule:{kind:'calendar',source:'Calendar',icon:'calendar',month:'OCT',date:'10',event:'Client review · 2:00 PM',meta:'Clinic · 4:00 PM',action:{label:'Open day',type:'calendar'}},
+        clinic:{kind:'health',source:'Health',icon:'heart',badge:'4:00',title:'Clinic today',body:'Leave the studio around 3:19 PM.',meta:'Check-in later',action:{label:'View visit',type:'open'}},
+        nora:{kind:'whatsapp',source:'WhatsApp',icon:'whatsapp',badge:'NORA',title:'3:30 is too tight',messages:[['Nora','Can we do 3:30?','a'],['Nora','Lantern Sessions after?','a']],meta:'Clinic buffer starts 3:19',action:{label:'Suggest 2:30',type:'reply',reply:'2:30 would be perfect for me — want to do that instead?'}},
+        show:{kind:'booking',source:'BookMyShow',icon:'ticket',badge:'2 LEFT',title:'The Lantern Sessions',body:'The Courtyard · 7:30 PM',meta:'Nora mentioned it · ₹650',action:{label:'Book 2 seats',type:'book'},hidden:true,proofs:[['whatsapp','WhatsApp','Nora shared the show and said two seats are left.'],['calendar','Calendar','Your evening is clear after 17:00.'],['location','Maps','The venue is 12 minutes from your clinic.']]},
+        ride:{kind:'commute',source:'Uber + Maps',icon:'car',badge:'7 MIN',title:'Clinic ride',body:'Pickup around 3:12 PM',meta:'34 min · ₹188–₹226',action:{label:'Request ride',type:'ride'}},
+        brief_later:{kind:'brief',source:'Ambient',icon:'spark',badge:'LATER',title:'One route can handle the rest.',body:'Clinic, prescription pickup and the show venue all sit along the same eastbound corridor.',points:[['4:00','clinic'],['+5 min','pharmacy'],['7:30','show']]},
+        refill:{kind:'generic',source:'Reminders',icon:'bag',badge:'DUE TOMORROW',title:'Prescription refill',body:'Your usual pharmacy is five minutes from the clinic.',meta:'Last refill · 28 days ago',action:{label:'Add stop',type:'route'}},
+        design:{kind:'project',source:'Figma',icon:'spark',badge:'SHARED',title:'Client prototype',body:'Final flow was exported and shared yesterday evening.',meta:'No open comments',progress:100,action:{label:'Open file',type:'open'}},
+        dinner:{kind:'place',source:'Reservations',icon:'location',badge:'AFTER SHOW',title:'Serein Kitchen',body:'Quiet table for two · 9:45 PM · 4 min walk from venue.',meta:'Tables available',action:{label:'Reserve table',type:'reserve'},hidden:true},
+        calendar:{kind:'generic',source:'Calendar',icon:'calendar',badge:'EVENING',title:'Clear after 5:00',body:'No work events after the clinic.',meta:'Next work block · tomorrow 10:30',action:{label:'Open calendar',type:'calendar'}},
+        place:{kind:'place',source:'Around you',icon:'location',badge:'PARK STREET',title:'A simple evening',body:'Clinic → Lantern Sessions → dinner stays within one neighborhood.',meta:'~21 min total travel',action:{label:'See plan',type:'route'}}
+      }
+    }
+  },
+  lena:{
+    name:'Lena',initials:'LC',role:'Founder · travel day',time:'22:48',memories:81,sources:11,actions:16,
+    palette:{a:'#43b6a0',b:'#3477ff',base:'#101c1e',light:'#e8fbf8'},avatar:'linear-gradient(145deg,#3fbf96,#3177ff)',
+    storyTitle:'Travel + investor night',storyCopy:'Flight, ride, investor data, email and WhatsApp compress into a small set of objects so the founder can sleep instead of coordinating.',
+    notes:['Live travel state gets the visual priority, not a generic “urgent” card.','Email and files become one investor packet state.','The best proactive action is sometimes to hide everything else.'],
+    context:[
+      {t:'22:41',icon:'plane',app:'IndiGo',text:'Flight 6E 512 departs 06:10 · terminal confirmed T2.'},
+      {t:'22:18',icon:'whatsapp',app:'WhatsApp · Cofounder',text:'“Send me the retention split before you sleep if it’s ready.”'},
+      {t:'21:58',icon:'mail',app:'Gmail · Investor',text:'Asked for retention by plan, not blended retention.'},
+      {t:'21:31',icon:'brief',app:'Drive',text:'Deck v8 changed after the metrics export.'},
+      {t:'20:44',icon:'bed',app:'Health',text:'Sleep target missed three nights this week.'},
+      {t:'18:10',icon:'car',app:'Uber',text:'Airport pickup scheduled for 03:45.'},
+      {t:'16:27',icon:'chart',app:'Metrics',text:'Weekly retention export generated.'},
+      {t:'15:06',icon:'calendar',app:'Calendar',text:'Investor call 09:30 after landing.'},
+      {t:'14:42',icon:'mail',app:'Gmail',text:'Hotel confirmation for Bengaluru return trip.'},
+      {t:'11:50',icon:'brief',app:'Notes',text:'Investor story arc finalized.'}
+    ],
+    demo:['gate','investor_mail','cofounder','sleep'],
+    events:[
+      {id:'gate',icon:'plane',title:'Terminal confirms T2',copy:'Travel uncertainty disappears and pickup timing tightens.'},
+      {id:'investor_mail',icon:'mail',title:'Investor asks for plan split',copy:'The packet becomes incomplete and gets a precise next action.'},
+      {id:'cofounder',icon:'whatsapp',title:'Cofounder follows up',copy:'The same investor state absorbs the WhatsApp request.'},
+      {id:'sleep',icon:'bed',title:'Sleep window tightens',copy:'The home screen deliberately de-emphasizes everything else.'}
+    ],
+    state:{
+      greeting:'Good evening',subtitle:'Friday · Bengaluru',
+      pages:[
+        {name:'Now',hero:'brief_now',row:['flight','investor'],shelf:['ride','cofounder','sleep_card']},
+        {name:'Landing',hero:'brief_later',row:['calendar','metrics'],shelf:['hotel','followup','notes']}
+      ],
+      widgets:{
+        brief_now:{kind:'brief',source:'Ambient',icon:'spark',badge:'ON DEVICE',title:'Tonight has only two jobs.',body:'Get to Terminal 2 on time and make the investor packet internally consistent. Everything else can wait.',points:[['03:45','pickup'],['06:10','flight'],['1 gap','packet']]},
+        flight:{kind:'travel',source:'IndiGo',icon:'plane',badge:'ON TIME',title:'BLR → DEL',from:'BLR',to:'DEL',gate:'T2',meta:'6E 512 · 06:10',action:{label:'Boarding pass',type:'open'}},
+        investor:{kind:'project',source:'Gmail + Drive',icon:'mail',badge:'92%',title:'Investor packet',body:'Deck v8 and the export agree on every number currently requested.',meta:'Call · 09:30',progress:92,action:{label:'Review packet',type:'open'},proofs:[['mail','Gmail','Investor thread is quiet since 18:40.'],['brief','Drive','Deck v8 was edited after the metrics export.']]},
+        ride:{kind:'commute',source:'Uber',icon:'car',badge:'SCHEDULED',title:'Airport pickup',body:'Driver arrives around 3:45 AM',meta:'Home → T2 · 42 min',action:{label:'View ride',type:'ride'}},
+        cofounder:{kind:'whatsapp',source:'WhatsApp',icon:'whatsapp',badge:'COFOUNDER',title:'One thread to close',messages:[['Nikhil','retention split ready?','b']],meta:'Last message · 22:18',action:{label:'Reply when ready',type:'reply',reply:'I’m checking the split against deck v8 now. I’ll send it before I sleep.'}},
+        sleep_card:{kind:'health',source:'Health',icon:'bed',badge:'4H 30M',title:'Sleep window',body:'If you wind down now, wake at 3:18 AM.',meta:'3 short nights this week',action:{label:'Start wind down',type:'open'}},
+        brief_later:{kind:'brief',source:'Ambient',icon:'spark',badge:'LANDING',title:'Landing is already sequenced.',body:'Car to hotel, 45 minutes to reset, then the investor call. No manual coordination needed in the morning.',points:[['07:35','land'],['08:05','hotel'],['09:30','call']]},
+        calendar:{kind:'calendar',source:'Calendar',icon:'calendar',month:'OCT',date:'10',event:'Investor call · 9:30 AM',meta:'Video · 45 min',action:{label:'Open event',type:'calendar'}},
+        metrics:{kind:'finance',source:'Metrics',icon:'chart',badge:'+3.1%',title:'Retention 68%',body:'Blended 8-week retention',meta:'Exported · 16:27',action:{label:'Open metrics',type:'open'}},
+        hotel:{kind:'place',source:'Hotel',icon:'location',badge:'CONFIRMED',title:'The Leela Palace',body:'Early bag drop noted for 8:05 AM.',meta:'12 min from airport',action:{label:'View booking',type:'open'}},
+        followup:{kind:'generic',source:'Gmail',icon:'mail',badge:'DRAFT',title:'Investor follow-up',body:'A short recap draft is ready for after the call.',meta:'Not scheduled',action:{label:'Review draft',type:'open'}},
+        notes:{kind:'generic',source:'Notes',icon:'brief',badge:'STORY',title:'Investor narrative',body:'Retention quality → expansion → efficient growth',meta:'Finalized · 11:50',action:{label:'Open notes',type:'open'}}
+      }
+    }
+  }
+};
+
+let current='arjun';
+let state=clone(people[current].state);
+let currentPage=0;
+let playing=false;
+let playTimer=null;
+let demoIndex=0;
+let lastChanged=null;
+
+function widgetById(id){return state.widgets[id];}
+function sourceIcon(w){return `<span class="source-icon">${icon(w.icon||'spark')}</span>`;}
+function actionButton(w,id){if(!w.action)return'';return `<button class="widget-action" data-action-widget="${id}" data-action-type="${w.action.type}">${icon(actionIcon(w.action.type))}<span>${escapeHTML(w.action.label)}</span></button>`;}
+function actionIcon(type){return ({book:'ticket',reply:'message',route:'route',send:'arrow',play:'play',calendar:'calendar',ride:'car',reserve:'location',checkin:'check',open:'arrow'})[type]||'arrow';}
+
+function renderWidget(id,cls=''){
+  const w=widgetById(id); if(!w||w.hidden)return'';
+  const src=`<div class="widget-source">${sourceIcon(w)}<span>${escapeHTML(w.source||'Ambient')}</span></div>`;
+  const badge=w.badge?`<span class="widget-badge">${escapeHTML(w.badge)}</span>`:'';
+  const footer=`<div class="widget-footer"><span class="widget-meta">${escapeHTML(w.meta||'')}</span>${actionButton(w,id)}</div>`;
+  let body='';
+  if(w.kind==='brief'){
+    body=`<div class="brief-glow"></div><div class="widget-pad"><div class="widget-top">${src}${badge}</div><div class="brief-title">${escapeHTML(w.title)}</div><div class="widget-body">${escapeHTML(w.body)}</div><div class="brief-points">${(w.points||[]).map(p=>`<div class="brief-point"><strong>${escapeHTML(p[0])}</strong><span>${escapeHTML(p[1])}</span></div>`).join('')}</div></div>`;
+  } else if(w.kind==='commute'){
+    body=`<div class="mini-map"><i class="road r1"></i><i class="road r2"></i><i class="route-line"></i><i class="route-pin"></i></div><div class="widget-pad"><div class="widget-top">${src}${badge}</div><div class="widget-title">${escapeHTML(w.title)}</div><div class="widget-body">${escapeHTML(w.body)}</div>${footer}</div>`;
+  } else if(w.kind==='project'){
+    body=`<div class="widget-pad"><div class="widget-top">${src}${badge}</div><div class="widget-title">${escapeHTML(w.title)}</div><div class="widget-body">${escapeHTML(w.body)}</div><div class="progress-track"><div class="progress-fill" style="width:${Number(w.progress||76)}%"></div></div>${footer}</div>`;
+  } else if(w.kind==='whatsapp'){
+    body=`<div class="widget-pad"><div class="widget-top">${src}${badge}</div><div class="widget-title">${escapeHTML(w.title)}</div><div class="chat-preview">${(w.messages||[]).slice(0,2).map(m=>`<div class="chat-line"><i class="mini-avatar ${m[2]==='b'?'alt':''}">${escapeHTML(m[0][0])}</i><div class="chat-bubble"><span class="chat-name">${escapeHTML(m[0])}</span>${escapeHTML(m[1])}</div></div>`).join('')}</div>${footer}</div>`;
+  } else if(w.kind==='booking'){
+    body=`<div class="poster-art"></div><div class="widget-pad booking-copy"><div class="widget-top">${src}${badge}</div><div class="widget-title">${escapeHTML(w.title)}</div><div class="booking-venue">${escapeHTML(w.body)}</div><div class="rating-row"><i class="seat-dot"></i><span>${escapeHTML(w.meta)}</span></div><div class="widget-footer">${actionButton(w,id)}</div></div>`;
+  } else if(w.kind==='media'){
+    body=`<div class="widget-pad"><div class="widget-top">${src}<div class="equalizer"><i></i><i></i><i></i><i></i></div></div><div class="album-art"></div><div class="widget-title">${escapeHTML(w.title)}</div><div class="widget-body">${escapeHTML(w.body)}</div>${footer}</div>`;
+  } else if(w.kind==='calendar'){
+    body=`<div class="widget-pad"><div class="widget-top">${src}${badge}</div><div class="calendar-date"><small>${escapeHTML(w.month||'OCT')}</small>${escapeHTML(w.date||'10')}</div><div class="calendar-event"><b>${escapeHTML(w.event||w.title||'Today')}</b>${escapeHTML(w.meta||'')}</div></div>`;
+  } else if(w.kind==='health'){
+    body=`<div class="widget-pad"><div class="widget-top">${src}${badge}</div><div class="widget-title">${escapeHTML(w.title)}</div><div class="widget-body">${escapeHTML(w.body)}</div><div class="health-ring"></div>${footer}</div>`;
+  } else if(w.kind==='travel'){
+    body=`<div class="widget-pad"><div class="widget-top">${src}${badge}</div><div class="boarding-line"><b class="airport-code">${escapeHTML(w.from||'BLR')}</b><span class="plane-track">${icon('plane')}</span><b class="airport-code">${escapeHTML(w.to||'DEL')}</b></div><div class="travel-meta"><div><strong>${escapeHTML(w.gate||'—')}</strong><span>terminal</span></div><div><strong>${escapeHTML((w.meta||'').split('·').pop().trim())}</strong><span>departure</span></div></div>${footer}</div>`;
+  } else if(w.kind==='finance'){
+    body=`<div class="widget-pad"><div class="widget-top">${src}${badge}</div><div class="widget-title">${escapeHTML(w.title)}</div><div class="widget-body">${escapeHTML(w.body)}</div><div class="sparkline"><svg viewBox="0 0 130 38" preserveAspectRatio="none"><path d="M0 31 C14 28 21 33 31 23 S49 18 60 22 S80 10 91 14 S111 4 130 7"/></svg></div>${footer}</div>`;
+  } else if(w.kind==='place'){
+    body=`<div class="place-art"></div><div class="widget-pad place-copy"><div class="widget-top">${src}${badge}</div><div class="widget-title">${escapeHTML(w.title)}</div><div class="widget-body">${escapeHTML(w.body)}</div>${footer}</div>`;
+  } else {
+    body=`<div class="widget-pad"><div class="widget-top">${src}${badge}</div><div class="widget-title">${escapeHTML(w.title)}</div><div class="widget-body">${escapeHTML(w.body)}</div>${footer}</div>`;
+  }
+  const kindClass=`${w.kind}-widget`;
+  return `<article class="widget ${kindClass} ${cls} ${id===lastChanged?'changed':''}" data-widget="${id}" tabindex="0">${body}</article>`;
+}
+
+function renderHome(){
+  const p=people[current];
+  $('#wallpaper').style.setProperty('--wall-a',p.palette.a);$('#wallpaper').style.setProperty('--wall-b',p.palette.b);$('#wallpaper').style.setProperty('--wall-base',p.palette.base);$('#wallpaper').style.setProperty('--wall-light',p.palette.light);
+  $('#statusTime').textContent=p.time;
+  $('#homePages').innerHTML=state.pages.map((pg,index)=>{
+    const row=pg.row.map(id=>renderWidget(id,'small-widget glass')).join('');
+    const shelf=pg.shelf.map(id=>renderWidget(id,'shelf-card glass')).join('');
+    return `<section class="home-page" data-page="${index}"><header class="page-header"><div class="page-greeting"><small>${escapeHTML(state.subtitle)} · ${escapeHTML(pg.name)}</small><h2>${escapeHTML(index===0?state.greeting:p.name)}</h2></div><button class="context-pulse" data-open-brief="${index}" aria-label="Open context brief">${icon('spark')}</button></header>${renderWidget(pg.hero,'hero-widget brief-widget')}<div class="two-up">${row}</div><div class="shelf-block"><div class="shelf-head"><b>${index===0?'For you':'Later today'}</b><span>swipe</span></div><div class="widget-shelf">${shelf}</div></div></section>`;
+  }).join('');
+  $('#pageDots').innerHTML=state.pages.map((_,i)=>`<button class="page-dot ${i===currentPage?'active':''}" data-page-dot="${i}" aria-label="Page ${i+1}"></button>`).join('');
+  bindHomeInteractions();
+  requestAnimationFrame(()=>{$('#homePages').scrollLeft=currentPage*402;});
+}
+
+function bindHomeInteractions(){
+  $$('[data-widget]').forEach(el=>{el.addEventListener('click',e=>{if(e.target.closest('[data-action-widget]'))return;openWidget(el.dataset.widget)});el.addEventListener('keydown',e=>{if(e.key==='Enter')openWidget(el.dataset.widget)});});
+  $$('[data-action-widget]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();handleWidgetAction(b.dataset.actionWidget,b.dataset.actionType)}));
+  $$('[data-open-brief]').forEach(b=>b.addEventListener('click',()=>openBrief()));
+  $$('[data-page-dot]').forEach(b=>b.addEventListener('click',()=>goPage(Number(b.dataset.pageDot))));
+}
+
+function renderStudio(){
+  const p=people[current];
+  $('#personaList').innerHTML=Object.entries(people).map(([k,u])=>`<button class="persona ${k===current?'active':''}" data-persona="${k}"><span class="persona-avatar" style="background:${u.avatar}">${u.initials}</span><span class="persona-copy"><strong>${u.name}</strong><span>${u.role}</span></span><span class="persona-check">${icon('check')}</span></button>`).join('');
+  $$('[data-persona]').forEach(b=>b.onclick=()=>selectPerson(b.dataset.persona));
+  $('#memoryCount').textContent=p.memories;$('#sourceCount').textContent=p.sources;$('#actionCount').textContent=p.actions;
+  $('#contextTimeline').innerHTML=p.context.map(c=>`<div class="ctx-item"><div class="ctx-time">${c.t}</div><div class="ctx-icon">${icon(c.icon)}</div><div class="ctx-copy"><b>${escapeHTML(c.app)}</b><span>${escapeHTML(c.text)}</span></div></div>`).join('');
+  $('#demoStoryTitle').textContent=p.storyTitle;$('#demoStoryCopy').textContent=p.storyCopy;
+  $('#eventList').innerHTML=p.events.map(e=>`<button class="event-btn" data-event="${e.id}"><span class="event-icon">${icon(e.icon)}</span><span class="event-copy"><b>${escapeHTML(e.title)}</b><span>${escapeHTML(e.copy)}</span></span><span class="event-arrow">${icon('arrow')}</span></button>`).join('');
+  $$('[data-event]').forEach(b=>b.onclick=()=>inject(b.dataset.event));
+  $('#demoNotes').innerHTML=p.notes.map((n,i)=>`<div class="demo-note"><i>${i+1}</i><span>${escapeHTML(n)}</span></div>`).join('');
+}
+
+function renderAll(){renderStudio();renderHome();demoIndex=0;updateProgress();}
+function selectPerson(k){stopDemo();current=k;state=clone(people[k].state);currentPage=0;lastChanged=null;renderAll();island('Context switched');toast(`${people[k].name}'s home loaded`);}
+function goPage(i){currentPage=Math.max(0,Math.min(state.pages.length-1,i));$('#homePages').scrollTo({left:currentPage*402,behavior:'smooth'});updateDots();}
+function updateDots(){$$('.page-dot').forEach((d,i)=>d.classList.toggle('active',i===currentPage));}
+$('#homePages').addEventListener('scroll',()=>{const i=Math.round($('#homePages').scrollLeft/402);if(i!==currentPage){currentPage=i;updateDots();}});
+
+function island(text){clearTimeout(island.t);$('#islandText').textContent=text;$('#dynamicIsland').classList.add('active');island.t=setTimeout(()=>$('#dynamicIsland').classList.remove('active'),1250);}
+function toast(text){clearTimeout(toast.t);$('#toast').textContent=text;$('#toast').classList.add('show');toast.t=setTimeout(()=>$('#toast').classList.remove('show'),1550);}
+function closeSheet(){$('#sheetBackdrop').classList.remove('show');}
+$('#sheetBackdrop').addEventListener('click',e=>{if(e.target.id==='sheetBackdrop')closeSheet();});
+
+function openBrief(){
+  const p=people[current], w=widgetById(state.pages[currentPage].hero);
+  const ctx=p.context.slice(0,5);
+  $('#sheetContent').innerHTML=`<div class="sheet-source"><span class="sheet-source-icon">${icon('spark')}</span><span>Context brief · processed locally</span></div><h3 class="sheet-title">${escapeHTML(w.title)}</h3><p class="sheet-copy">${escapeHTML(w.body)}</p><div class="sheet-section context-proof">${ctx.map(c=>`<div class="proof-row"><div class="proof-icon">${icon(c.icon)}</div><div><strong>${escapeHTML(c.app)}</strong><span>${escapeHTML(c.text)}</span></div></div>`).join('')}</div><div class="sheet-actions"><button class="sheet-button" data-close>Close</button></div>`;
+  showSheet();
+}
+function openWidget(id){
+  const w=widgetById(id); if(!w)return;
+  if(w.kind==='booking')return openBooking(id);
+  if(w.kind==='whatsapp')return openWhatsApp(id);
+  const proofs=w.proofs||people[current].context.slice(0,3).map(c=>[c.icon,c.app,c.text]);
+  $('#sheetContent').innerHTML=`<div class="sheet-source"><span class="sheet-source-icon">${icon(w.icon||'spark')}</span><span>${escapeHTML(w.source||'Ambient')}</span></div><h3 class="sheet-title">${escapeHTML(w.title||w.event||'Context')}</h3><p class="sheet-copy">${escapeHTML(w.body||w.meta||'This widget is shaped by context from the last 24 hours.')}</p><div class="sheet-section"><div class="section-label">Why this is here</div><div class="context-proof" style="margin-top:9px">${proofs.slice(0,4).map(r=>`<div class="proof-row"><div class="proof-icon">${icon(r[0])}</div><div><strong>${escapeHTML(r[1])}</strong><span>${escapeHTML(r[2])}</span></div></div>`).join('')}</div></div><div class="sheet-actions"><button class="sheet-button" data-close>Close</button>${w.action?`<button class="sheet-button primary" data-sheet-action="${id}" data-type="${w.action.type}">${escapeHTML(w.action.label)}</button>`:''}</div>`;
+  showSheet();
+}
+function openWhatsApp(id){
+  const w=widgetById(id); const reply=w.action?.reply||'Sounds good.';
+  $('#sheetContent').innerHTML=`<div class="sheet-source"><span class="sheet-source-icon" style="background:#25d366;color:white">${icon('whatsapp')}</span><span>WhatsApp</span></div><h3 class="sheet-title">${escapeHTML(w.title)}</h3><p class="sheet-copy">The useful part of this thread is already reflected on your home screen.</p><div class="whatsapp-sheet">${(w.messages||[]).map(m=>`<div class="bubble"><b>${escapeHTML(m[0])}</b><br>${escapeHTML(m[1])}</div>`).join('')}<div class="wa-compose"><div class="wa-input">${escapeHTML(reply)}</div><button class="wa-send" data-send-reply="${id}">${icon('arrow')}</button></div></div><div class="sheet-actions"><button class="sheet-button" data-close>Not now</button><button class="sheet-button green" data-send-reply="${id}">Send reply</button></div>`;
+  showSheet();
+}
+function openBooking(id){
+  const w=widgetById(id);
+  $('#sheetContent').innerHTML=`<div class="sheet-source"><span class="sheet-source-icon">${icon('ticket')}</span><span>Booking · from your conversation</span></div><div class="booking-sheet-hero"><div class="sheet-poster"></div><div><h3 class="sheet-title" style="margin-top:0">${escapeHTML(w.title)}</h3><p class="sheet-copy" style="margin-bottom:0">${escapeHTML(w.body)}<br>${escapeHTML(w.meta)}</p></div></div><div class="sheet-section"><div class="section-label">Showtimes nearby</div><div class="showtime-row" style="margin-top:9px"><button class="showtime">7:20 PM</button><button class="showtime selected">8:40 PM</button><button class="showtime">10:15 PM</button></div></div><div class="sheet-section"><div class="section-label">Why this showed up</div><div class="context-proof" style="margin-top:9px">${(w.proofs||[]).map(r=>`<div class="proof-row"><div class="proof-icon">${icon(r[0])}</div><div><strong>${escapeHTML(r[1])}</strong><span>${escapeHTML(r[2])}</span></div></div>`).join('')}</div></div><div class="sheet-actions"><button class="sheet-button" data-close>Not now</button><button class="sheet-button primary" data-confirm-book="${id}">${escapeHTML(w.action?.label||'Book')}</button></div>`;
+  showSheet();
+}
+function showSheet(){
+  $('#sheetBackdrop').classList.add('show');
+  $$('[data-close]').forEach(b=>b.onclick=closeSheet);
+  $$('[data-sheet-action]').forEach(b=>b.onclick=()=>{closeSheet();handleWidgetAction(b.dataset.sheetAction,b.dataset.type,true);});
+  $$('[data-send-reply]').forEach(b=>b.onclick=()=>completeAction(b.dataset.sendReply,'Sent on WhatsApp','Replied'));
+  $$('[data-confirm-book]').forEach(b=>b.onclick=()=>completeAction(b.dataset.confirmBook,'Seat reserved','Booked'));
+}
+function completeAction(id,message,label){
+  const w=widgetById(id); if(w?.action){w.action.label=label;w.action.done=true;} closeSheet();lastChanged=id;renderHome();island(message);toast(message);
+}
+
+function handleWidgetAction(id,type,fromSheet=false){
+  const w=widgetById(id);if(!w)return;
+  if(type==='book')return openBooking(id);
+  if(type==='reply')return openWhatsApp(id);
+  if(['route','ride','calendar','send','reserve','open'].includes(type) && !fromSheet)return openWidget(id);
+  if(type==='play'){w.action.label='Playing';w.action.done=true;lastChanged=id;renderHome();island('Focus Mix playing');toast('Started on Spotify');return;}
+  const msg=type==='send'?'Build sent':type==='route'?'Route opened':type==='ride'?'Ride ready':type==='reserve'?'Table reserved':type==='calendar'?'Calendar opened':'Done';
+  completeAction(id,msg,type==='send'?'Sent':type==='reserve'?'Reserved':'Done');
+}
+
+function inject(id){
+  stopDemo();
+  const ev=people[current].events.find(e=>e.id===id);if(!ev)return;
+  island(ev.title);setTimeout(()=>applyEvent(id),520);
+}
+function applyEvent(id){
+  let changed=null; const W=state.widgets;
+  if(current==='arjun'){
+    if(id==='show_chat'){
+      W.whatsapp.messages.unshift(['Priya','8:40 is confirmed — booking now?','a']);W.whatsapp.meta='5 unread';W.booking.hidden=false;W.brief_now.title='Tonight just became actionable.';W.brief_now.body='Your friends settled on 8:40. The show fits your calendar and sits almost on your route home.';W.brief_now.points=[['8:40','confirmed'],['0 conflicts','calendar'],['11 min','detour']];state.pages[0].shelf=['booking','whatsapp','music'];changed='booking';
+    }
+    if(id==='traffic'){
+      W.commute.badge='LIVE';W.commute.title='Leave in 6 min';W.commute.body='Traffic added about 9 minutes';W.commute.meta='Arrive 9:28 · Lab 9:30';W.brief_now.points[0]=['6 min','leave window'];changed='commute';
+    }
+    if(id==='build_ping'){
+      W.project.badge='NEEDS YOU';W.project.title='Aarav needs 0.8.3 now';W.project.body='The build is ready and the recipient is waiting. Nothing else is needed.';W.project.action.label='Send build';W.project.meta='WhatsApp · just now';changed='project';
+    }
+    if(id==='airpods'){
+      W.music.hidden=false;W.music.badge='AIRPODS';W.music.meta='Routine matched · 9/11 evenings';state.pages[0].shelf=['music',...(state.pages[0].shelf.filter(x=>x!=='music'))];changed='music';
+    }
+  }
+  if(current==='maya'){
+    if(id==='client_cancel'){
+      W.schedule.event='2:00 PM opened up';W.schedule.meta='Client review canceled';W.brief_now.title='Your afternoon just opened up.';W.brief_now.body='The canceled review removes the only hard conflict. Nora can move earlier without touching your clinic buffer.';W.brief_now.points=[['2:00','free'],['2:30','Nora'],['4:00','clinic']];W.nora.title='2:30 is now perfect';W.nora.action.label='Suggest 2:30';changed='schedule';
+    }
+    if(id==='nora_show'){
+      W.nora.messages.unshift(['Nora','Lantern Sessions 7:30 — I found 2 seats','a']);W.show.hidden=false;state.pages[0].shelf=['show','nora','ride'];W.brief_later.title='Your evening has a natural sequence.';W.brief_later.points=[['4:00','clinic'],['7:30','show'],['9:45','dinner']];changed='show';
+    }
+    if(id==='clinic_open'){
+      W.clinic.badge='CHECK-IN';W.clinic.title='Check-in is open';W.clinic.body='The clinic is ready for you. Your ride window starts in 12 minutes.';W.clinic.action={label:'Check in',type:'open'};changed='clinic';
+    }
+    if(id==='dinner_plan'){
+      W.dinner.hidden=false;state.pages[1].shelf=['dinner','place','calendar'];W.place.title='Clinic → show → dinner';W.place.meta='All within Park Street';changed='dinner';currentPage=1;
+    }
+  }
+  if(current==='lena'){
+    if(id==='gate'){
+      W.flight.badge='T2';W.flight.gate='T2';W.flight.meta='6E 512 · 06:10';W.ride.meta='Home → T2 · 39 min';W.brief_now.points[0]=['03:45','pickup'];changed='flight';
+    }
+    if(id==='investor_mail'){
+      W.investor.badge='NEEDS DATA';W.investor.title='Add retention by plan';W.investor.body='The investor asked for a plan-level cut. Your current export only contains blended retention.';W.investor.progress=72;W.investor.action={label:'Open metrics',type:'open'};W.brief_now.title='One data gap is keeping you awake.';W.brief_now.body='Everything else for tomorrow is ready. The packet only needs retention split by plan.';changed='investor';
+    }
+    if(id==='cofounder'){
+      W.cofounder.messages.unshift(['Nikhil','Need the split before you sleep if possible','b']);W.investor.source='Gmail + WhatsApp';W.investor.meta='2 people waiting on the same cut';W.investor.action={label:'Add retention split',type:'open'};changed='investor';
+    }
+    if(id==='sleep'){
+      W.sleep_card.badge='4H 12M';W.sleep_card.title='Wind down now';W.sleep_card.body='Your pickup and T2 timing are stable. There is nothing else worth keeping visible.';W.brief_now.title='Everything else can wait.';W.brief_now.body='Airport timing is locked. The remaining investor task can be finished in one focused pass, then the screen should get out of your way.';state.pages[0].shelf=['sleep_card','ride','cofounder'];changed='sleep_card';
+    }
+  }
+  lastChanged=changed;renderHome();toast('Home recomposed');demoIndex=Math.min(demoIndex+1,people[current].demo.length);updateProgress();if(changed)setTimeout(()=>lastChanged=null,850);
+}
+
+function updateProgress(){$('#demoProgress').style.width=`${(demoIndex/people[current].demo.length)*100}%`;}
+function playDemo(){
+  if(playing){stopDemo();return;}
+  state=clone(people[current].state);currentPage=0;demoIndex=0;renderHome();updateProgress();playing=true;$('#playBtn span').textContent='Pause demo';const playUse=$('#playBtn use');if(playUse)playUse.setAttribute('href','#i-pause');
+  const step=()=>{if(!playing)return;if(demoIndex>=people[current].demo.length){stopDemo();toast('Demo complete');return;}const id=people[current].demo[demoIndex];const ev=people[current].events.find(e=>e.id===id);island(ev.title);setTimeout(()=>{if(!playing)return;applyEvent(id);playTimer=setTimeout(step,2200)},540);};step();
+}
+function stopDemo(resetLabel=true){playing=false;clearTimeout(playTimer);if(resetLabel){$('#playBtn span').textContent='Play demo';const use=$('#playBtn use');if(use)use.setAttribute('href','#i-play');}}
+function nextBeat(){stopDemo();if(demoIndex>=people[current].demo.length){state=clone(people[current].state);demoIndex=0;currentPage=0;renderHome();updateProgress();}const id=people[current].demo[demoIndex];const ev=people[current].events.find(e=>e.id===id);island(ev.title);setTimeout(()=>applyEvent(id),520);}
+
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('ambient-theme',t)}catch{}$('#lightBtn').classList.toggle('active',t==='light');$('#darkBtn').classList.toggle('active',t==='dark');}
+function fitPhone(){
+  const wrap=$('#phoneWrap');if(document.body.classList.contains('presentation')){const s=Math.min((innerWidth-30)/430,(innerHeight-30)/897,1.08);wrap.style.transform=`scale(${s})`;return;}
+  if(innerWidth<=1080){const s=Math.min((innerWidth-20)/430,(innerHeight-20)/897,1);wrap.style.transform=`scale(${s})`;$('.phone-stage').style.height=`${897*s}px`;}else{const availH=innerHeight-48;const availW=Math.max(470,innerWidth-760);const s=Math.min(1,availH/897,availW/430);wrap.style.transform=`scale(${s})`;$('.phone-stage').style.height='auto';}
+}
+function togglePresentation(){document.body.classList.toggle('presentation');fitPhone();toast(document.body.classList.contains('presentation')?'Presentation mode':'Studio mode');}
+
+$('#playBtn').onclick=playDemo;$('#nextBtn').onclick=nextBeat;$('#lightBtn').onclick=()=>setTheme('light');$('#darkBtn').onclick=()=>setTheme('dark');$('#presentBtn').onclick=togglePresentation;
+$$('[data-dock-action]').forEach(b=>b.onclick=()=>{const a=b.dataset.dockAction;if(a==='brief')openBrief();else if(a==='whatsapp'){const id=Object.keys(state.widgets).find(k=>state.widgets[k].kind==='whatsapp'&&!state.widgets[k].hidden);if(id)openWhatsApp(id);}else if(a==='maps'){const id=Object.keys(state.widgets).find(k=>state.widgets[k].kind==='commute'&&!state.widgets[k].hidden);if(id)openWidget(id);}else toast('Phone opened');});
+window.addEventListener('resize',fitPhone);window.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheetBackdrop').classList.contains('show'))closeSheet();else if(document.body.classList.contains('presentation'))togglePresentation();}if(e.key.toLowerCase()==='p'&&e.metaKey===false&&e.ctrlKey===false)togglePresentation();});
+
+let savedTheme='dark';try{savedTheme=localStorage.getItem('ambient-theme')||'dark'}catch{}setTheme(savedTheme);renderAll();fitPhone();
+
+</script>
+</body>
+</html>
